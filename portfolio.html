@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --bg: #f8f9fb;
+    --section: #ffffff;
+    --accent: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--accent);
+    line-height: 1.6;
+}
+
+
+.parallax {
+    height: 60vh;
+    background-image: url('media/parallax.jpeg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parallax::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+}
+
+.parallax h1 {
+    position: relative;
+    color: white;
+    font-size: 3rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+section {
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 20px;
+}
+
+section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+section p {
+    color: var(--muted);
+}
+
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: 0.3s ease;
+    padding: 60px 30px;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+.sidebar h2 {
+    font-size: 1rem;
+    margin-bottom: 30px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 18px;
+    cursor: pointer;
+    color: var(--accent);
+    transition: 0.2s;
+}
+
+.sidebar li:hover {
+    opacity: 0.6;
+}
+
+#toggleBtn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1100;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 20px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+
+.video-section {
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+video {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+#status,
+#volumeDisplay {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<div id="parallaxBox" class="parallax">
+    <h1>Portfolio</h1>
+</div>
+
+<button id="toggleBtn">☰</button>
+
+<div class="sidebar" id="sidebar">
+    <h2>Navigation</h2>
+    <ul>
+        <li data-target="about">About</li>
+        <li data-target="projects">Projects</li>
+        <li data-target="skills">Skills</li>
+        <li data-target="contact">Contact</li>
+    </ul>
+</div>
+
+<section id="about">
+    <h2>About</h2>
+    <p>Welcome to my portfolio.</p>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <p>A selection of my recent work.</p>
+    <ul>
+        <li>Project 1: Parallax</li>
+        <li>Project 2: Video Display</li>
+        <li>Project 3: Sidebar</li>
+    </ul>
+</section>
+
+<div class="video-section">
+    <h2>Featured Video</h2>
+    <video id="video" controls>
+        <source src="media/vid.mp4" type="video/mp4">
+    </video>
+    <div id="status">Status: Waiting</div>
+    <div id="volumeDisplay">Volume: 100%</div>
+</div>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <p>Technologies and tools I work with.</p>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Feel free to reach out.</p>
+    <ul>
+        <li>Email: midterm@example.com</li>
+        <li>LinkedIn: linkedin.com/in/midterm</li>
+        <li>GitHub: github.com/midterm</li>
+    </ul>
+</section>
+
+<script>
+const parallaxBox = document.getElementById('parallaxBox');
+const sidebar = document.getElementById('sidebar');
+const toggleBtn = document.getElementById('toggleBtn');
+const menuItems = document.querySelectorAll('[data-target]');
+const sections = [...document.querySelectorAll('section')];
+const video = document.getElementById('video');
+const status = document.getElementById('status');
+const volumeDisplay = document.getElementById('volumeDisplay');
+
+window.addEventListener('scroll', () => {
+    const yPos = window.scrollY * 0.4;
+    parallaxBox.style.backgroundPosition = `center ${yPos}px`;
+});
+
+toggleBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+});
+
+window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') sidebar.classList.remove('open');
+});
+
+menuItems.forEach(item => {
+    item.addEventListener('click', () => {
+        const target = document.getElementById(item.dataset.target);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            sidebar.classList.remove('open');
+        }
+    });
+});
+
+let currentSectionIndex = 0;
+
+window.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' && currentSectionIndex < sections.length - 1) {
+        currentSectionIndex++;
+        sections[currentSectionIndex].scrollIntoView({ behavior: 'smooth' });
+    }
+    if (event.key === 'ArrowLeft' && currentSectionIndex > 0) {
+        currentSectionIndex--;
+        sections[currentSectionIndex].scrollIntoView({ behavior: 'smooth' });
+    }
+});
+
+video.addEventListener('play', () => status.textContent = 'Status: Playing');
+video.addEventListener('pause', () => status.textContent = 'Status: Paused');
+video.addEventListener('ended', () => status.textContent = 'Status: Ended');
+video.addEventListener('volumechange', () => {
+    volumeDisplay.textContent = `Volume: ${Math.round(video.volume * 100)}%`;
+});
+</script>
+
+</body>
+</html>
